@@ -1,0 +1,271 @@
+/* 🌈 General Light Theme */
+:root {
+  --bg: linear-gradient(135deg, #f0f4ff, #e3f2fd);
+  --text: #222;
+  --card-bg: #ffffff;
+  --border: #dcdcdc;
+  --accent: #007bff;
+  --input-bg: #f9f9f9;
+  --shadow: rgba(0, 0, 0, 0.1);
+}
+
+/* 🌙 Dark Theme */
+.dark {
+  --bg: linear-gradient(135deg, #0f172a, #1e293b);
+  --text: #f1f5f9;
+  --card-bg: #1e293b;
+  --border: #475569;
+  --accent: #60a5fa;
+  --input-bg: #334155;
+  --shadow: rgba(255, 255, 255, 0.08);
+}
+
+/* 🌍 Body */
+body {
+  font-family: "Poppins", "Segoe UI", sans-serif;
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--text);
+  transition: background 0.4s ease, color 0.4s ease;
+}
+
+/* 📦 App Container */
+.container {
+  width: 100%;
+  max-width: 520px;
+  background: var(--card-bg);
+  margin: 60px auto;
+  padding: 32px 36px;
+  border-radius: 18px;
+  box-shadow: 0 8px 25px var(--shadow);
+  transition: all 0.3s ease;
+}
+
+/* 🏷 Header */
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 25px;
+}
+
+h1 {
+  font-size: 1.9rem;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* 🌗 Theme Toggle Button */
+.theme-toggle {
+  background: var(--accent);
+  color: #fff;
+  border: none;
+  border-radius: 30px;
+  padding: 6px 14px;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.theme-toggle:hover {
+  opacity: 0.9;
+  transform: translateY(-1px);
+}
+
+/* ✏️ Input Section */
+.input-group {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 18px;
+}
+
+input[type="text"],
+input[type="datetime-local"] {
+  flex: 1;
+  padding: 10px 12px;
+  font-size: 15px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--input-bg);
+  color: var(--text);
+  transition: border-color 0.3s;
+}
+
+input[type="text"]:focus,
+input[type="datetime-local"]:focus {
+  border-color: var(--accent);
+  outline: none;
+  box-shadow: 0 0 0 2px rgba(0, 123, 255, 0.2);
+}
+
+/* 🧩 Add Button */
+button {
+  padding: 10px 16px;
+  background: var(--accent);
+  color: #fff;
+  border: none;
+  border-radius: 10px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+button:hover {
+  transform: translateY(-1px);
+  opacity: 0.95;
+}
+
+/* 🎯 Filters */
+.filters {
+  display: flex;
+  justify-content: space-between;
+  gap: 6px;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+}
+
+.filters button {
+  flex: 1;
+  background: var(--input-bg);
+  color: var(--text);
+  border: 1px solid var(--border);
+  padding: 8px;
+  font-size: 14px;
+  border-radius: 8px;
+  transition: all 0.25s ease;
+}
+
+.filters button.active {
+  background: var(--accent);
+  color: #fff;
+  border: none;
+  box-shadow: 0 3px 8px rgba(0, 123, 255, 0.3);
+}
+
+/* 📋 Task List */
+ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+li {
+  background: var(--input-bg);
+  padding: 12px 14px;
+  margin-bottom: 12px;
+  border-radius: 10px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  transition: background 0.25s ease, transform 0.15s ease;
+  border-left: 5px solid transparent;
+}
+
+li:hover {
+  transform: translateY(-2px);
+}
+
+li.pending {
+  border-left-color: #facc15; /* Yellow */
+}
+
+li.in-progress {
+  border-left-color: #3b82f6; /* Blue */
+}
+
+li.completed {
+  border-left-color: #22c55e; /* Green */
+  opacity: 0.85;
+}
+
+li.completed span {
+  text-decoration: line-through;
+  color: gray;
+}
+
+/* 🔔 Overdue task styling */
+li.overdue {
+  border-left-color: red !important;
+  background: rgba(255, 0, 0, 0.08);
+}
+
+/* 🕒 Task text + time */
+.task-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.task-time {
+  font-size: 12px;
+  color: gray;
+}
+
+/* ⚙️ Actions */
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+select {
+  padding: 5px 8px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--card-bg);
+  color: var(--text);
+  transition: 0.3s;
+}
+
+select:hover {
+  border-color: var(--accent);
+}
+
+/* 🗑 Delete Button */
+.delete-btn {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  font-size: 16px;
+  color: var(--text);
+  transition: 0.25s;
+}
+
+.delete-btn:hover {
+  color: red;
+  transform: scale(1.2);
+}
+
+/* 🔆 Dark Mode Enhancements */
+.dark .filters button.active {
+  box-shadow: 0 3px 8px rgba(96, 165, 250, 0.3);
+}
+
+.dark .delete-btn {
+  color: #f87171; /* soft red for visibility */
+}
+
+.dark .delete-btn:hover {
+  color: #ef4444; /* brighter red on hover */
+}
+
+.dark button {
+  background: #60a5fa;
+}
+
+.dark .filters button {
+  background: #334155;
+  color: #f1f5f9;
+}
+
+/* 💤 Empty state */
+.empty {
+  text-align: center;
+  color: gray;
+  font-style: italic;
+  padding: 10px;
+}
